@@ -1,0 +1,42 @@
+# --- Dependency directories ---
+node_modules/
+jspm_packages/
+
+# --- Build outputs ---
+# Electron Builder や Electron Packager の出力先
+dist/
+release/
+out/
+build/
+
+# --- Operating System Files ---
+.DS_Store
+Thumbs.db
+*.log
+
+# --- IDE/Editor Files ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# --- Environment Variables ---
+# 秘密鍵やAPIキーを含むファイルは必ず除外
+.env
+.env.local
+.env.*.local
+
+# --- Testing ---
+coverage/
+.nyc_output/
+
+# --- TypeScript ---
+# TSを使用している場合、コンパイル後のJSファイルを除外（構成による）
+# dist/ に出力している場合は上記の設定でカバーされます
+# tsconfig.tsbuildinfo
+
+# --- Crash reports ---
+*.dmp

@@ -1,0 +1,26 @@
+{
+  "name": "jinrai-rensa",
+  "version": "1.0.0",
+  "description": "迅雷連鎖 - Jinrai Rensa Puzzle STG",
+  "main": "electron.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "author": "",
+  "license": "ISC",
+  "build": {
+    "appId": "com.example.jinrairensa",
+    "productName": "迅雷連鎖",
+    "win": {
+      "target": "nsis"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "^41.3.0",
+    "electron-builder": "^26.8.1"
+  }
+}

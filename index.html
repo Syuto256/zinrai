@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迅雷連鎖 - JINRAI RENSA -</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Left Panel -->
+        <div id="left-panel" class="side-panel">
+            <div class="panel-section">
+                <h3>STAGE INFO</h3>
+                <div class="wave-display">WAVE <span id="val-wave">1</span></div>
+                <div class="score-display">SCORE<br><span id="val-score">0</span></div>
+                <div class="chain-display hidden"><span id="val-chain">0</span> CHAIN!</div>
+            </div>
+            
+            <div class="panel-section">
+                <h3>DRONE STATUS</h3>
+                <div class="life-display">LIVES: <span id="val-lives">3</span></div>
+                <div class="hp-display">HP: <div id="hp-bar-inner"></div></div>
+            </div>
+            
+            <div class="panel-section">
+                <h3>RESOURCES</h3>
+                <div class="ammo-display">IGNITE (X): <span id="val-ammo">1</span></div>
+                <div class="earth-display">GROUND (C): <span id="val-earth">3</span></div>
+            </div>
+        </div>
+
+        <!-- Center Game Area -->
+        <div id="game-container">
+            <canvas id="game-canvas" width="600" height="900"></canvas>
+            
+            <!-- UI Overlays -->
+            <div id="ui-layer">
+                <div id="scene-title" class="scene active">
+                    <h1 class="glitched-title" data-text="JINRAI RENSA">JINRAI RENSA</h1>
+                    <p class="subtitle">- High-tech Energy Sport -</p>
+                    <div class="menu">
+                        <p class="blink">Press <span>Z</span> to Start</p>
+                        <div class="controls-info">
+                            [A,D] Move (左右移動)<br>
+                            [Mouse/R-Stick] Aim (照準)<br>
+                            [Left Click / Z / R2] Charge Shot (帯電)<br>
+                            [Right Click / C / L2] Normal Earth (通常アース)<br>
+                            [Hold C / Hold L1] Giant Earth (巨大アース)<br>
+                            [X / B] Ignite Shot (点火)<br>
+                            [1, 2, 3] Use Tactical Item
+                        </div>
+                    </div>
+                </div>
+
+                <div id="scene-gameover" class="scene hidden">
+                    <h2 class="glitched-title" style="color:#ff3366;" data-text="SYSTEM FAILURE">SYSTEM FAILURE</h2>
+                    <p>GAME OVER</p>
+                    <p>Final Score: <span id="gameover-score">0</span></p>
+                    <p class="blink">Press <span>Z</span> to Return</p>
+                </div>
+
+                <div id="scene-clear" class="scene hidden">
+                    <h2 class="glitched-title" style="color:#00e5ff;" data-text="MISSION ACCOMPLISHED">MISSION ACCOMPLISHED</h2>
+                    <p>ALL WAVES CLEARED</p>
+                    <div class="evaluation">
+                        <p>TIME: <span id="clear-time">0</span>s</p>
+                        <p>MAX CHAIN: <span id="clear-max-chain">0</span></p>
+                        <p>RANK: <span id="clear-rank" class="rank-text">---</span></p>
+                    </div>
+                    <p>Final Score: <span id="clear-score">0</span></p>
+                    <p class="blink">Press <span>Z</span> to Return</p>
+                </div>
+                
+                <div id="combo-popup" class="hidden">
+                    <div id="combo-text">PERFECT!</div>
+                    <div id="combo-score">+0</div>
+                </div>
+                
+                <div id="item-get-popup" class="hidden">
+                    <h2 id="item-get-title">NEW ITEM ACQUIRED!</h2>
+                    <div id="item-get-icon"></div>
+                    <p id="item-get-desc">C・ケーブル<br><span style="font-size: 0.6em; color: #ccc;">ターゲットを繋いで連鎖を強制する</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div id="right-panel" class="side-panel">
+            <div class="panel-section">
+                <h3>TACTICAL ITEM (Max 3)</h3>
+                <ul class="inventory-slots vertical-slots" id="inventory-slots">
+                    <li class="slot empty"><span class="slot-key">[1]</span><div class="slot-icon"></div><div class="slot-name"></div></li>
+                    <li class="slot empty"><span class="slot-key">[2]</span><div class="slot-icon"></div><div class="slot-name"></div></li>
+                    <li class="slot empty"><span class="slot-key">[3]</span><div class="slot-icon"></div><div class="slot-name"></div></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/input.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/waves.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
